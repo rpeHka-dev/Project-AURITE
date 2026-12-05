@@ -454,7 +454,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58c5e11d2df698240b98a592933cee03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gameSceneName: Game scene
+  gameSceneName: GameScene
 --- !u!4 &274475135
 Transform:
   m_ObjectHideFlags: 0
