@@ -54,7 +54,7 @@ public class BuildUIManager : MonoBehaviour
         if (Input.GetMouseButtonDown(1))
         {
             HexCell cell = GetCellUnderMouse();
-            if (cell != null && cell.buildingData != null)
+            if (cell != null && cell.buildingData != null && !cell.IsReactor)
                 DeleteBuilding(cell);
         }
     }
@@ -132,6 +132,12 @@ public class BuildUIManager : MonoBehaviour
 
         if (selectedBuilding == null)
             return;
+
+        if (cell.IsReactor)
+        {
+            Debug.Log("Здесь главный реактор, строить нельзя!");
+            return;
+        }
 
         if (cell.buildingData != null)
         {

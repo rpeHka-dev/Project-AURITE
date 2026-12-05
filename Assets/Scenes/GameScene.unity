@@ -4447,6 +4447,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hexCellPrefab: {fileID: 327167324570221973, guid: 987d6c4b766054a4eb53d1e0e39bc174, type: 3}
   gridRadius: 5
+  reactorBuilding: {fileID: 11400000, guid: 720ccbe417cc7234294ecc67456315f6, type: 2}
 --- !u!4 &946259826
 Transform:
   m_ObjectHideFlags: 0

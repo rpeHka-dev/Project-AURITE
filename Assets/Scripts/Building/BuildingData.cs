@@ -40,6 +40,7 @@ public class BuildingData : ScriptableObject
 
     [Header("Отображение")]
     public Color hexColor = Color.white; // цвет гекса с этим зданием
+    public Sprite sprite; // как здание выглядит на карте
 
     [Header("Описание")]
     [TextArea(2, 4)]

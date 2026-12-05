@@ -29,4 +29,5 @@ MonoBehaviour:
   storageBonusBatteries: 20
   storageBonusCoolant: 10
   hexColor: {r: 0.35, g: 0.75, b: 0.3, a: 1}
+  sprite: {fileID: 21300000, guid: 7e51238e75947be44bde55f75333cf89, type: 3}
   description: 
