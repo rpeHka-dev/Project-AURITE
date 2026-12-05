@@ -16,7 +16,7 @@ public class TimeManager : MonoBehaviour
     public int currentMonth = 1;
 
     [Header("Управление")]
-    public bool IsPaused { get; private set; } = false;
+    public bool IsPaused { get; private set; } = true;
     public float GameSpeed { get; private set; } = 1f;
 
     [Header("События")]
