@@ -147,6 +147,7 @@ public class HexCell : MonoBehaviour, IPointerClickHandler
     }
 
     // Применяет бонус от всех распределителей на карте
+    // Применяет бонус от всех распределителей на карте
     void ApplyDistributorBonus()
     {
         HexCell[] allCells = FindObjectsByType<HexCell>(FindObjectsSortMode.None);
@@ -160,9 +161,13 @@ public class HexCell : MonoBehaviour, IPointerClickHandler
             {
                 int dist = (Mathf.Abs(Q - cell.Q) + Mathf.Abs(R - cell.R) + Mathf.Abs(S - cell.S)) / 2;
 
-                if (dist == 1)
+                if (dist == 0)
                 {
-                    temperature += 2; // В радиусе 1 — +2
+                    temperature = 2; 
+                }
+                else if (dist == 1)
+                {
+                    temperature += 2; // В радиусе 1 (включая сам гекс) — +2
                 }
                 else if (dist == 2)
                 {
@@ -173,6 +178,10 @@ public class HexCell : MonoBehaviour, IPointerClickHandler
 
         // Ограничиваем температуру от -2 до 2
         temperature = Mathf.Clamp(temperature, -2, 2);
+
+        // Обновляем цвет гекса после изменения температуры
+        terrainColor = GetTerrainColor();
+        UpdateColor();
     }
 
     public void Setup(int q, int r, int s)
