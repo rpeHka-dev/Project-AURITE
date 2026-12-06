@@ -1059,6 +1059,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   timeText: {fileID: 1878536308}
+  btnPause: {fileID: 462632357}
+  btnSpeed1x: {fileID: 1909915696}
+  btnSpeed2x: {fileID: 934637519}
 --- !u!4 &225566725
 Transform:
   m_ObjectHideFlags: 0
