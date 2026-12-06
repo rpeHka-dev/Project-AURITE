@@ -11,7 +11,14 @@ public class HexCell : MonoBehaviour, IPointerClickHandler
     // Какое здание стоит на гексе (null, если пусто)
     public BuildingData buildingData { get; private set; }
 
+    // На центральном гексе стоит главный реактор, там строить нельзя
+    public bool IsReactor { get; private set; }
+
+    // Точка на гексе, где стоит здание
+    static readonly Vector3 BuildingOffset = new Vector3(0f, -0.45f, 0f);
+
     private SpriteRenderer spriteRenderer;
+    private SpriteRenderer buildingRenderer;
     private Color terrainColor;
     private bool isHovered;
 
@@ -27,9 +34,37 @@ public class HexCell : MonoBehaviour, IPointerClickHandler
 
     private const int DistributorRadius = 2;
 
+    public void SetReactor(BuildingData reactor)
+    {
+        IsReactor = true;
+        buildingData = reactor;
+        UpdateBuildingSprite();
+    }
+
+    void UpdateBuildingSprite()
+    {
+        Sprite sprite = buildingData != null ? buildingData.sprite : null;
+
+        if (buildingRenderer == null)
+        {
+            if (sprite == null) return;
+
+            GameObject obj = new GameObject("Building");
+            obj.transform.SetParent(transform, false);
+            obj.transform.localPosition = BuildingOffset;
+            buildingRenderer = obj.AddComponent<SpriteRenderer>();
+            buildingRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
+            // Здание поверх своего гекса, но под гексами ряда ниже
+            buildingRenderer.sortingOrder = spriteRenderer.sortingOrder + 1;
+        }
+
+        buildingRenderer.sprite = sprite;
+    }
+
     public void PlaceBuilding(BuildingData building)
     {
         buildingData = building;
+        UpdateBuildingSprite();
         UpdateColor();
 
         // Если это барак — увеличиваем число рабочих
@@ -61,6 +96,8 @@ public class HexCell : MonoBehaviour, IPointerClickHandler
 
     public void RemoveBuilding()
     {
+        if (IsReactor) return;
+
         if (buildingData != null)
         {
             if (buildingData.buildingName == "Барак")
@@ -84,6 +121,7 @@ public class HexCell : MonoBehaviour, IPointerClickHandler
             if (buildingData.buildingName == "Распределитель тепла" || buildingData.buildingName == "HeatDistributor")
             {
                 buildingData = null;
+                UpdateBuildingSprite();
                 UpdateAllTemperatures();
                 UpdateColor();
                 return;
@@ -91,6 +129,7 @@ public class HexCell : MonoBehaviour, IPointerClickHandler
         }
 
         buildingData = null;
+        UpdateBuildingSprite();
         UpdateColor();
     }
 
@@ -149,7 +188,8 @@ public class HexCell : MonoBehaviour, IPointerClickHandler
 
         spriteRenderer = GetComponent<SpriteRenderer>();
         // Нижние ряды рисуем поверх верхних, чтобы была видна толщина гекса
-        spriteRenderer.sortingOrder = -r;
+        // (шаг 2: между рядами рисуются здания)
+        spriteRenderer.sortingOrder = -r * 2;
         terrainColor = GetTerrainColor();
         UpdateColor();
     }
@@ -174,7 +214,8 @@ public class HexCell : MonoBehaviour, IPointerClickHandler
 
     void UpdateColor()
     {
-        Color color = buildingData != null ? buildingData.hexColor : terrainColor;
+        // Здание не перекрашивает гекс, цвет зависит только от температуры
+        Color color = terrainColor;
         if (isHovered)
             color = Color.Lerp(color, Color.white, 0.3f);
 

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 5f1a3ecc3a32ff247899ee3b30f22c8f
+guid: 2589831b3e53e264a85d4737718f998e
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -36,7 +36,7 @@ TextureImporter:
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 0
+    enableMipMap: 1
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -73,12 +73,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 1
-  alignment: 0
-  spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.2}
+  spritePixelsToUnits: 760
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -350,7 +350,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -359,9 +359,19 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      PlasticFactory_0: 8367292164976178096
+      PlasticFactory_1: -6476243056307387778
+      PlasticFactory_2: 8549292085329805303
+      PlasticFactory_3: -5838441182987032673
+      PlasticFactory_4: 2754979273061774657
+      PlasticFactory_5: -4702439082594437366
+      PlasticFactory_6: -5972993267977685862
+      PlasticFactory_7: 528246008036315171
+      PlasticFactory_8: -4260078290794730027
+      PlasticFactory_9: -6290978722009153441
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
   assetBundleName: 
-  assetBundleVariant: 
+  assetBundleVariant:
