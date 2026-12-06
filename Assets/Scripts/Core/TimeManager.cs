@@ -5,15 +5,11 @@ public class TimeManager : MonoBehaviour
     public static TimeManager Instance { get; private set; }
 
     [Header("Настройки времени")]
-    [Tooltip("Сколько реальных секунд длится 1 игровой день")]
     public float secondsPerDay = 5f;
-
-    [Tooltip("Сколько дней в игровом месяце")]
     public int daysPerMonth = 30;
 
     [Header("Текущее время")]
     public int currentDay = 1;
-    public int currentMonth = 1;
 
     [Header("Управление")]
     public bool IsPaused { get; private set; } = true;
@@ -21,17 +17,18 @@ public class TimeManager : MonoBehaviour
 
     [Header("События")]
     public System.Action OnDayPassed;
-    public System.Action OnMonthPassed; // <--- ВОЗВРАЩАЕМ
+    public System.Action OnMonthPassed;
     public System.Action OnTimeChanged;
 
     private float dayTimer = 0f;
 
+    // Вычисляемый номер месяца (1, 2, 3...)
+    public int CurrentMonth => Mathf.CeilToInt((float)currentDay / daysPerMonth);
+
     void Awake()
     {
-        if (Instance == null)
-            Instance = this;
-        else
-            Destroy(gameObject);
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject);
     }
 
     void Update()
@@ -51,32 +48,27 @@ public class TimeManager : MonoBehaviour
     {
         currentDay++;
 
-        // Проверяем, не прошёл ли месяц
-        if (currentDay > daysPerMonth)
-        {
-            currentDay = 1;
-            currentMonth++;
 
+        if (currentDay % daysPerMonth == 1)
+        {
             OnMonthPassed?.Invoke();
-            Debug.Log($"=== Прошёл месяц: {currentMonth} ===");
+            Debug.Log($"=== Прошёл месяц: {CurrentMonth} ===");
         }
 
         OnDayPassed?.Invoke();
         OnTimeChanged?.Invoke();
 
-        Debug.Log($"День {currentDay}, месяц {currentMonth}");
+        Debug.Log($"День {currentDay} (Месяц {CurrentMonth})");
     }
 
     public void TogglePause()
     {
         IsPaused = !IsPaused;
-        Debug.Log(IsPaused ? "Пауза" : "Игра продолжается");
     }
 
     public void SetSpeed(float speed)
     {
         GameSpeed = speed;
-        Debug.Log($"Скорость: {speed}x");
     }
 
     public void SetSpeedNormal() => SetSpeed(1f);

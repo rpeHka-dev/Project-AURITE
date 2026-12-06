@@ -16,7 +16,10 @@ public class QuotaUI : MonoBehaviour
     public Button confirmSendButton;
 
     [Header("Текст ошибки")]
-    public TMP_Text errorText; // <--- НОВОЕ ПОЛЕ
+    public TMP_Text errorText;
+
+    [Header("Дни до квоты")]
+    public TMP_Text daysLeftText; // <--- НОВОЕ ПОЛЕ
 
     void Start()
     {
@@ -24,6 +27,11 @@ public class QuotaUI : MonoBehaviour
         {
             QuotaManager.Instance.OnQuotaChanged += UpdateUI;
             UpdateUI();
+        }
+
+        if (TimeManager.Instance != null)
+        {
+            TimeManager.Instance.OnTimeChanged += UpdateUI; // Подписываемся на смену дня
         }
 
         sendButton.onClick.AddListener(OpenSendPanel);
@@ -38,22 +46,42 @@ public class QuotaUI : MonoBehaviour
     {
         if (QuotaManager.Instance != null)
             QuotaManager.Instance.OnQuotaChanged -= UpdateUI;
+
+        if (TimeManager.Instance != null)
+            TimeManager.Instance.OnTimeChanged -= UpdateUI;
     }
 
     void UpdateUI()
     {
         var qm = QuotaManager.Instance;
-        valueText.text = $"{qm.auriteSentThisMonth} / {qm.currentQuota}";
+        var tm = TimeManager.Instance;
 
-        if (qm.IsOnCooldown)
+        // Обновляем текст квоты
+        if (qm != null && valueText != null)
+            valueText.text = $"{qm.auriteSentThisMonth} / {qm.currentQuota}";
+
+        // Обновляем кулдаун
+        if (qm != null && cooldownText != null)
         {
-            sendButton.interactable = false;
-            cooldownText.text = $"Перезарядка: {qm.GetCooldownDaysLeft()} дн.";
+            if (qm.IsOnCooldown)
+            {
+                sendButton.interactable = false;
+                cooldownText.text = $"Перезарядка: {qm.GetCooldownDaysLeft()} дн.";
+            }
+            else
+            {
+                sendButton.interactable = qm.CanSend();
+                cooldownText.text = "Готово к отправке";
+            }
         }
-        else
+
+        // === ДНИ ДО КВОТЫ ===
+        if (tm != null && daysLeftText != null)
         {
-            sendButton.interactable = qm.CanSend();
-            cooldownText.text = "Готово к отправке";
+            // Вычисляем, сколько дней осталось до 30-го дня
+            int daysLeft = tm.daysPerMonth - (tm.currentDay % tm.daysPerMonth);
+            if (daysLeft == 0) daysLeft = tm.daysPerMonth; // Если сегодня день сдачи
+            daysLeftText.text = $"Осталось: {daysLeft} дн.";
         }
     }
 
@@ -63,7 +91,7 @@ public class QuotaUI : MonoBehaviour
         if (!qm.CanSend()) return;
 
         sendPanel.SetActive(true);
-        if (errorText != null) errorText.text = ""; // Очищаем ошибку при открытии
+        if (errorText != null) errorText.text = "";
 
         int maxSend = qm.GetMaxSendAmount();
         int maxByResources = ResourceManager.Instance.aurite;
@@ -76,19 +104,18 @@ public class QuotaUI : MonoBehaviour
     void UpdateSliderText(float value)
     {
         sliderValueText.text = $"{Mathf.RoundToInt(value)} / {QuotaManager.Instance.GetMaxSendAmount()}";
-        if (errorText != null) errorText.text = ""; // Очищаем ошибку при движении ползунка
+        if (errorText != null) errorText.text = "";
     }
 
     void ConfirmSend()
     {
         int amount = Mathf.RoundToInt(sendSlider.value);
 
-        // === ПРОВЕРКА НА НЕХВАТКУ АУРИТА ===
         if (ResourceManager.Instance.aurite < amount)
         {
             if (errorText != null)
                 errorText.text = "Не хватает аурита!";
-            return; // Не закрываем панель, чтобы игрок мог выбрать меньше
+            return;
         }
 
         QuotaManager.Instance.SendAurite(amount);
