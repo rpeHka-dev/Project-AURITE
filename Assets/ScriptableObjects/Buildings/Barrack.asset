@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   buildingName: "\u0411\u0430\u0440\u0430\u043A"
   prefab: {fileID: 0}
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 8f0d0384b31bae746b59227478756e8a, type: 3}
   plasticCost: 35
   auriteCost: 10
   batteryCost: 0

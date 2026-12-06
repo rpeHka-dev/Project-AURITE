@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   buildingName: "\u0428\u0430\u0445\u0442\u0430 \u0430\u0443\u0440\u0438\u0442\u0430"
   prefab: {fileID: 0}
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 2ee0617f9e2b5f241993c98bf8d14daf, type: 3}
   plasticCost: 30
   auriteCost: 40
   batteryCost: 0
@@ -22,7 +22,7 @@ MonoBehaviour:
   workerCost: 15
   maxWorkers: 10
   conductsHeat: 1
-  productionPerWorker: 10
+  productionPerWorker: 20
   producedResource: 2
   storageBonusPlastic: 50
   storageBonusAurite: 100
