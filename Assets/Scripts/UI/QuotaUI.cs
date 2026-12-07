@@ -21,6 +21,9 @@ public class QuotaUI : MonoBehaviour
     [Header("Дни до квоты")]
     public TMP_Text daysLeftText; // <--- НОВОЕ ПОЛЕ
 
+    [Header("Провалы подряд")]
+    public TMP_Text failedText;
+
     void Start()
     {
         if (QuotaManager.Instance != null)
@@ -59,6 +62,9 @@ public class QuotaUI : MonoBehaviour
         // Обновляем текст квоты
         if (qm != null && valueText != null)
             valueText.text = $"{qm.auriteSentThisMonth} / {qm.currentQuota}";
+
+        if (qm != null && failedText != null)
+            failedText.text = $"Провалов подряд: {qm.failedMonthsInRow} / {qm.maxFailedMonths}";
 
         // Обновляем кулдаун
         if (qm != null && cooldownText != null)

@@ -21,6 +21,7 @@ public class TimeManager : MonoBehaviour
     public System.Action OnTimeChanged;
 
     private float dayTimer = 0f;
+    private bool isStopped = false;
 
     // Вычисляемый номер месяца (1, 2, 3...)
     public int CurrentMonth => Mathf.CeilToInt((float)currentDay / daysPerMonth);
@@ -63,7 +64,15 @@ public class TimeManager : MonoBehaviour
 
     public void TogglePause()
     {
+        if (isStopped) return;
         IsPaused = !IsPaused;
+    }
+
+    // Остановить время насовсем (конец игры)
+    public void StopTime()
+    {
+        isStopped = true;
+        IsPaused = true;
     }
 
     public void SetSpeed(float speed)

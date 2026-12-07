@@ -13,10 +13,15 @@ public class QuotaManager : MonoBehaviour
     public int minSendAmount = 100;        // Минимум за раз
     public float sendCooldownDays = 7f;    // Перезарядка в днях
 
+    [Header("Проигрыш")]
+    public int maxFailedMonths = 3;        // Сколько месяцев подряд можно провалить
+
     [Header("Текущее состояние")]
     public int currentMonth = 1;
     public int currentQuota;
     public int auriteSentThisMonth = 0;
+    public int failedMonthsInRow = 0;
+    public bool IsGameOver { get; private set; }
 
     // Кулдаун (в днях)
     private float cooldownTimer = 0f;
@@ -26,6 +31,7 @@ public class QuotaManager : MonoBehaviour
     public System.Action OnQuotaChanged;
     public System.Action OnQuotaFailed;
     public System.Action OnQuotaCompleted;
+    public System.Action OnGameOver;
 
     void Awake()
     {
@@ -49,7 +55,10 @@ public class QuotaManager : MonoBehaviour
     void OnDestroy()
     {
         if (TimeManager.Instance != null)
+        {
             TimeManager.Instance.OnDayPassed -= OnDayPassed;
+            TimeManager.Instance.OnMonthPassed -= OnMonthPassed;
+        }
     }
 
     // Каждый день уменьшаем кулдаун
@@ -72,7 +81,7 @@ public class QuotaManager : MonoBehaviour
     // Можно ли отправить
     public bool CanSend()
     {
-        return !IsOnCooldown && auriteSentThisMonth < currentQuota;
+        return !IsGameOver && !IsOnCooldown && auriteSentThisMonth < currentQuota;
     }
 
     // Сколько дней осталось до конца перезарядки
@@ -117,6 +126,7 @@ public class QuotaManager : MonoBehaviour
 
         if (auriteSentThisMonth >= currentQuota)
         {
+            failedMonthsInRow = 0; // Квота сдана, счётчик провалов обнуляем
             OnQuotaCompleted?.Invoke();
         }
 
@@ -126,7 +136,17 @@ public class QuotaManager : MonoBehaviour
     void OnMonthPassed()
     {
         if (auriteSentThisMonth < currentQuota)
+        {
+            failedMonthsInRow++;
+            Debug.Log($"Квота не сдана! Провалов подряд: {failedMonthsInRow}/{maxFailedMonths}");
             OnQuotaFailed?.Invoke();
+
+            if (failedMonthsInRow >= maxFailedMonths)
+            {
+                GameOver();
+                return;
+            }
+        }
         else
             OnQuotaCompleted?.Invoke();
 
@@ -141,6 +161,16 @@ public class QuotaManager : MonoBehaviour
         currentQuota = newQuota;
         Debug.Log($"Месяц {currentMonth}. Новая квота: {currentQuota}");
         OnQuotaChanged?.Invoke();
+    }
+
+    void GameOver()
+    {
+        IsGameOver = true;
+        TimeManager.Instance.StopTime();
+        Debug.Log("Игра окончена: квота провалена слишком много раз подряд");
+
+        OnQuotaChanged?.Invoke();
+        OnGameOver?.Invoke();
     }
 
     // Подписка на месяцы (если нужно)
