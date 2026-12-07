@@ -22,6 +22,7 @@ public class BuildUIManager : MonoBehaviour
     public TMP_Text hintText;
 
     private BuildingData selectedBuilding;
+    public bool HasSelection => selectedBuilding != null;
 
     void Start()
     {
